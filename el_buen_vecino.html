@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Buen Vecino · Spider-Man Fan Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #07070f;
+  --panel: #0f0f1e;
+  --panel2: #16162a;
+  --pink: #e2348d;
+  --blue: #5eb8ff;
+  --gold: #f5c518;
+  --white: #f0f0ff;
+  --muted: #6a6a9a;
+  --border: rgba(94,184,255,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+.cursor {
+  width: 20px; height: 20px;
+  border: 1.5px solid var(--pink);
+  border-radius: 50%;
+  position: fixed; pointer-events: none;
+  z-index: 9999; transition: transform 0.15s ease, border-color 0.2s;
+  transform: translate(-50%, -50%);
+}
+.cursor-dot {
+  width: 4px; height: 4px;
+  background: var(--blue);
+  border-radius: 50%;
+  position: fixed; pointer-events: none;
+  z-index: 9999; transform: translate(-50%, -50%);
+}
+
+/* WEB PATTERN */
+.web-bg {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.04;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 2.5rem;
+  background: rgba(7,7,15,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 0.08em;
+  color: var(--white); text-decoration: none;
+}
+.nav-logo svg { width: 28px; height: 28px; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
+  color: var(--muted); text-decoration: none; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--blue); }
+.nav-cta {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+  padding: 8px 20px;
+  border: 1px solid var(--pink);
+  color: var(--pink); background: transparent;
+  border-radius: 2px; cursor: none;
+  transition: background 0.2s, color 0.2s; text-transform: uppercase;
+}
+.nav-cta:hover { background: var(--pink); color: var(--void); }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 8rem 2.5rem 4rem;
+  position: relative; overflow: hidden;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+  max-width: 1100px; margin: 0 auto; width: 100%;
+  position: relative; z-index: 2;
+}
+.hero-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--pink);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before {
+  content: ''; display: block;
+  width: 30px; height: 1px; background: var(--pink);
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4rem, 9vw, 8rem);
+  line-height: 0.9; color: var(--white);
+  margin-bottom: 1.5rem;
+}
+.hero-title .accent { color: var(--pink); }
+.hero-title .accent2 { color: var(--blue); }
+.hero-desc {
+  font-size: 15px; line-height: 1.8; color: var(--muted);
+  max-width: 420px; margin-bottom: 2.5rem;
+}
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px; letter-spacing: 0.1em;
+  padding: 14px 28px;
+  background: var(--pink); color: var(--void);
+  border: none; border-radius: 2px;
+  cursor: none; transition: transform 0.15s;
+  text-transform: uppercase; text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px; letter-spacing: 0.1em;
+  padding: 14px 28px;
+  background: transparent; color: var(--blue);
+  border: 1px solid var(--blue); border-radius: 2px;
+  cursor: none; transition: background 0.2s, color 0.2s;
+  text-transform: uppercase; text-decoration: none;
+  display: inline-block;
+}
+.btn-ghost:hover { background: var(--blue); color: var(--void); }
+
+.hero-stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--border);
+  border: 0.5px solid var(--border); margin-top: 3rem;
+  border-radius: 4px; overflow: hidden;
+}
+.stat { background: var(--panel); padding: 1.5rem; }
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem; color: var(--gold); line-height: 1;
+}
+.stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.1em; }
+
+.hero-visual {
+  position: relative; display: flex;
+  justify-content: center; align-items: center;
+}
+.web-circle {
+  width: 420px; height: 420px; position: relative;
+}
+.web-circle svg { width: 100%; height: 100%; animation: spin 60s linear infinite; }
+.spidey-center {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+}
+.spider-logo-big {
+  width: 120px; height: 120px;
+  background: var(--panel2);
+  border: 1px solid var(--pink);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  animation: pulse 3s ease-in-out infinite;
+}
+.spider-logo-big svg { width: 80px; height: 80px; }
+.floating-badge {
+  position: absolute;
+  background: var(--panel2);
+  border: 0.5px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 11px; font-weight: 500;
+  white-space: nowrap;
+}
+.badge-peter { top: 20%; left: -10%; color: var(--gold); border-color: rgba(245,197,24,0.3); animation: float 4s ease-in-out infinite; }
+.badge-miles { bottom: 20%; right: -10%; color: var(--blue); border-color: rgba(94,184,255,0.3); animation: float 4s ease-in-out infinite 2s; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(226,52,141,0.3); } 50% { box-shadow: 0 0 0 20px rgba(226,52,141,0); } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* SECTION BASE */
+section { position: relative; z-index: 2; }
+.section-wrap { max-width: 1100px; margin: 0 auto; padding: 6rem 2.5rem; }
+.section-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--pink);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-eyebrow::before { content:''; display:block; width:30px; height:1px; background:var(--pink); }
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1; margin-bottom: 0.5rem;
+}
+.divider-line {
+  border: none; border-top: 0.5px solid var(--border); margin: 0;
+}
+
+/* NOTICIAS */
+#noticias { background: var(--panel); }
+.news-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; margin-bottom: 3rem;
+}
+.news-live {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; font-family: 'Space Mono', monospace;
+  color: var(--gold); letter-spacing: 0.1em;
+}
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); animation: blink 1.5s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.news-grid {
+  display: grid; grid-template-columns: 2fr 1fr;
+  gap: 1px; background: var(--border);
+  border: 0.5px solid var(--border); border-radius: 4px;
+  overflow: hidden; margin-bottom: 1rem;
+}
+.news-featured {
+  background: var(--void); padding: 2.5rem;
+  cursor: none; transition: background 0.2s;
+}
+.news-featured:hover { background: var(--panel2); }
+.news-tag {
+  display: inline-block;
+  font-size: 10px; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; padding: 4px 10px;
+  border-radius: 2px; margin-bottom: 1rem;
+}
+.tag-pink { background: rgba(226,52,141,0.15); color: var(--pink); }
+.tag-blue { background: rgba(94,184,255,0.12); color: var(--blue); }
+.tag-gold { background: rgba(245,197,24,0.12); color: var(--gold); }
+.tag-purple { background: rgba(160,100,255,0.12); color: #a064ff; }
+
+.news-featured h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem; line-height: 1.1; margin-bottom: 1rem;
+}
+.news-featured p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+.news-meta { font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; }
+
+.news-side { background: var(--void); }
+.news-item {
+  padding: 1.5rem; border-bottom: 0.5px solid var(--border);
+  cursor: none; transition: background 0.2s;
+}
+.news-item:last-child { border-bottom: none; }
+.news-item:hover { background: var(--panel2); }
+.news-item h4 { font-size: 14px; font-weight: 500; margin: 0.5rem 0; line-height: 1.4; }
+.news-item p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.news-item .news-meta { font-size: 10px; margin-top: 0.8rem; }
+
+#news-container { min-height: 200px; }
+.loading-news {
+  display: flex; align-items: center; gap: 12px;
+  padding: 2rem; color: var(--muted); font-size: 13px;
+  font-family: 'Space Mono', monospace;
+}
+.spinner {
+  width: 20px; height: 20px; border: 2px solid var(--border);
+  border-top-color: var(--pink); border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ABOUT */
+#about { background: var(--void); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+}
+.about-visual {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--border); border: 0.5px solid var(--border);
+  border-radius: 4px; overflow: hidden;
+}
+.hero-card {
+  background: var(--panel); padding: 2rem;
+  display: flex; flex-direction: column;
+}
+.hero-card.peter { border-bottom: 3px solid var(--pink); }
+.hero-card.miles { border-bottom: 3px solid var(--blue); }
+.hero-card .hc-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem; margin-bottom: 0.3rem;
+}
+.hero-card.peter .hc-name { color: var(--pink); }
+.hero-card.miles .hc-name { color: var(--blue); }
+.hero-card .hc-alter { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+.hero-card .hc-trait { font-size: 12px; color: var(--muted); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.hero-card .hc-trait::before { content:'—'; color: var(--muted); }
+.about-text p { font-size: 15px; line-height: 1.9; color: var(--muted); margin-bottom: 1.5rem; }
+.about-text strong { color: var(--white); font-weight: 500; }
+.values-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 0.5px solid var(--border); border-radius: 4px; overflow: hidden; margin-top: 2rem; }
+.value-item { background: var(--panel); padding: 1.2rem; }
+.value-item .vi-label { font-size: 11px; color: var(--pink); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; font-family: 'Space Mono', monospace; }
+.value-item p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* CALENDARIO */
+#calendario { background: var(--panel); }
+.cal-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 1px; background: var(--border);
+  border: 0.5px solid var(--border); border-radius: 4px;
+  overflow: hidden;
+}
+.cal-day {
+  background: var(--void); padding: 1.5rem 1.2rem;
+  transition: background 0.2s;
+}
+.cal-day:hover { background: var(--panel2); }
+.cal-day .cd-day { font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); margin-bottom: 0.8rem; font-family: 'Space Mono', monospace; }
+.cal-day .cd-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; margin-bottom: 0.5rem; }
+.cal-day .cd-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.cal-day .cd-format { font-size: 10px; margin-top: 1rem; padding: 3px 8px; border-radius: 2px; display: inline-block; font-weight: 500; }
+.day-lun .cd-title { color: var(--blue); }
+.day-mie .cd-title { color: #7fff7f; }
+.day-vie .cd-title { color: var(--gold); }
+.day-sab .cd-title { color: var(--pink); }
+.day-dom .cd-title { color: #a064ff; }
+.day-lun .cd-format { background: rgba(94,184,255,0.12); color: var(--blue); }
+.day-mie .cd-format { background: rgba(127,255,127,0.1); color: #7fff7f; }
+.day-vie .cd-format { background: rgba(245,197,24,0.12); color: var(--gold); }
+.day-sab .cd-format { background: rgba(226,52,141,0.15); color: var(--pink); }
+.day-dom .cd-format { background: rgba(160,100,255,0.12); color: #a064ff; }
+
+/* DEBATES */
+#debates { background: var(--void); }
+.debates-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 0.5px solid var(--border); border-radius: 4px; overflow: hidden; }
+.debate-card { background: var(--panel); padding: 2rem; }
+.debate-q { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; line-height: 1.2; margin-bottom: 1.5rem; }
+.debate-opts { display: flex; flex-direction: column; gap: 8px; }
+.debate-opt {
+  background: var(--void); border: 0.5px solid var(--border);
+  border-radius: 2px; padding: 10px 14px;
+  font-size: 13px; cursor: none;
+  transition: border-color 0.2s, background 0.2s;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.debate-opt:hover { border-color: var(--pink); background: rgba(226,52,141,0.08); }
+.debate-opt.voted { border-color: var(--blue); background: rgba(94,184,255,0.1); }
+.debate-opt .opt-pct { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); }
+.debate-bar { height: 2px; background: var(--border); border-radius: 1px; margin-top: 4px; overflow: hidden; }
+.debate-fill { height: 100%; background: var(--pink); border-radius: 1px; transition: width 0.6s ease; }
+.debate-total { font-size: 11px; color: var(--muted); margin-top: 1rem; font-family: 'Space Mono', monospace; }
+
+/* CONTACTO */
+#contacto { background: var(--panel); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.social-links { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 0.5px solid var(--border); border-radius: 4px; overflow: hidden; }
+.social-link {
+  background: var(--void); padding: 1.5rem 2rem;
+  display: flex; align-items: center; gap: 1.5rem;
+  cursor: none; transition: background 0.2s;
+  text-decoration: none; color: var(--white);
+}
+.social-link:hover { background: var(--panel2); }
+.social-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.social-ig { background: rgba(226,52,141,0.15); }
+.social-tt { background: rgba(94,184,255,0.12); }
+.social-name { font-weight: 500; font-size: 15px; }
+.social-handle { font-size: 12px; color: var(--muted); font-family: 'Space Mono', monospace; }
+.social-arrow { margin-left: auto; font-size: 18px; color: var(--muted); }
+
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-family: 'Space Mono', monospace; }
+.form-group input, .form-group textarea {
+  background: var(--void); border: 0.5px solid var(--border);
+  border-radius: 2px; padding: 12px 16px;
+  color: var(--white); font-family: 'DM Sans', sans-serif;
+  font-size: 14px; outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus { border-color: var(--pink); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-submit {
+  font-family: 'Space Mono', monospace; font-size: 12px;
+  letter-spacing: 0.1em; padding: 14px 28px;
+  background: var(--pink); color: var(--void);
+  border: none; border-radius: 2px; cursor: none;
+  text-transform: uppercase; transition: opacity 0.2s;
+}
+.form-submit:hover { opacity: 0.85; }
+
+/* FOOTER */
+footer {
+  background: var(--void); border-top: 0.5px solid var(--border);
+  padding: 2rem 2.5rem; position: relative; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--muted); }
+.footer-note { font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; }
+.footer-copy { font-size: 11px; color: var(--muted); }
+
+/* SCROLL ANIMATIONS */
+.fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .news-grid { grid-template-columns: 1fr; }
+  .cal-grid { grid-template-columns: 1fr 1fr; }
+  .debates-grid { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .web-circle { width: 280px; height: 280px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Web background -->
+<svg class="web-bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#5eb8ff" stroke-width="0.5" fill="none">
+    <circle cx="600" cy="400" r="50"/><circle cx="600" cy="400" r="120"/>
+    <circle cx="600" cy="400" r="200"/><circle cx="600" cy="400" r="300"/>
+    <circle cx="600" cy="400" r="420"/><circle cx="600" cy="400" r="560"/>
+    <line x1="600" y1="0" x2="600" y2="800"/>
+    <line x1="0" y1="400" x2="1200" y2="400"/>
+    <line x1="200" y1="0" x2="1000" y2="800"/>
+    <line x1="1000" y1="0" x2="200" y2="800"/>
+    <line x1="0" y1="150" x2="1200" y2="650"/>
+    <line x1="0" y1="650" x2="1200" y2="150"/>
+  </g>
+</svg>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="14" cy="14" r="13" stroke="#e2348d" stroke-width="1"/>
+      <circle cx="14" cy="14" r="8" stroke="#5eb8ff" stroke-width="0.6" stroke-dasharray="2 2"/>
+      <line x1="14" y1="1" x2="14" y2="27" stroke="#e2348d" stroke-width="0.7" opacity="0.6"/>
+      <line x1="1" y1="14" x2="27" y2="14" stroke="#e2348d" stroke-width="0.7" opacity="0.6"/>
+      <circle cx="14" cy="14" r="3" fill="#e2348d"/>
+      <circle cx="14" cy="14" r="1.5" fill="#5eb8ff"/>
+    </svg>
+    El Buen Vecino
+  </a>
+  <ul class="nav-links">
+    <li><a href="#noticias">Noticias</a></li>
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#calendario">Calendario</a></li>
+    <li><a href="#debates">Debates</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Únete</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">Spider-Man Fan Page</div>
+      <h1 class="hero-title">
+        El<br><span class="accent">Buen</span><br><span class="accent2">Vecino</span>
+      </h1>
+      <p class="hero-desc">Tu rincón del multiverso. Noticias, debates y todo el amor por Peter Parker y Miles Morales en un solo lugar.</p>
+      <div class="hero-btns">
+        <a href="#noticias" class="btn-primary">Ver noticias</a>
+        <a href="#debates" class="btn-ghost">Únete al debate</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">60+</div><div class="stat-label">Años de legado</div></div>
+        <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Universos</div></div>
+        <div class="stat"><div class="stat-num">2</div><div class="stat-label">Spideys</div></div>
+        <div class="stat"><div class="stat-num">1</div><div class="stat-label">Comunidad</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="web-circle">
+        <svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="210" cy="210" r="200" stroke="#e2348d" stroke-width="0.8" opacity="0.4"/>
+          <circle cx="210" cy="210" r="150" stroke="#5eb8ff" stroke-width="0.6" stroke-dasharray="4 4" opacity="0.5"/>
+          <circle cx="210" cy="210" r="100" stroke="#e2348d" stroke-width="0.6" opacity="0.3"/>
+          <circle cx="210" cy="210" r="50" stroke="#5eb8ff" stroke-width="0.8" opacity="0.6"/>
+          <line x1="210" y1="10" x2="210" y2="410" stroke="#e2348d" stroke-width="0.6" opacity="0.3"/>
+          <line x1="10" y1="210" x2="410" y2="210" stroke="#e2348d" stroke-width="0.6" opacity="0.3"/>
+          <line x1="68" y1="68" x2="352" y2="352" stroke="#5eb8ff" stroke-width="0.5" opacity="0.25"/>
+          <line x1="352" y1="68" x2="68" y2="352" stroke="#5eb8ff" stroke-width="0.5" opacity="0.25"/>
+          <line x1="10" y1="140" x2="410" y2="280" stroke="#5eb8ff" stroke-width="0.4" opacity="0.2"/>
+          <line x1="10" y1="280" x2="410" y2="140" stroke="#5eb8ff" stroke-width="0.4" opacity="0.2"/>
+        </svg>
+        <div class="spidey-center">
+          <div class="spider-logo-big">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M40 8 L44 30 L60 20 L48 36 L72 38 L50 44 L60 64 L40 52 L20 64 L30 44 L8 38 L32 36 L20 20 L36 30 Z" fill="#e2348d" opacity="0.9"/>
+              <circle cx="40" cy="40" r="10" fill="#5eb8ff" opacity="0.9"/>
+              <circle cx="40" cy="40" r="5" fill="#07070f"/>
+            </svg>
+          </div>
+        </div>
+        <div class="floating-badge badge-peter">🔴 Peter Parker</div>
+        <div class="floating-badge badge-miles">⚫ Miles Morales</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider-line">
+
+<!-- NOTICIAS -->
+<section id="noticias">
+  <div class="section-wrap">
+    <div class="news-header fade-up">
+      <div>
+        <div class="section-eyebrow">Actualidad</div>
+        <h2 class="section-title">Noticias del<br>Spider-Verse</h2>
+      </div>
+      <div class="news-live">
+        <div class="live-dot"></div>
+        Actualizando en tiempo real
+      </div>
+    </div>
+    <div id="news-container" class="fade-up">
+      <div class="loading-news">
+        <div class="spinner"></div>
+        Buscando las últimas noticias del multiverso...
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider-line">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="about-grid">
+      <div class="about-visual fade-up">
+        <div class="hero-card peter">
+          <div class="hc-name">Peter Parker</div>
+          <div class="hc-alter">El Spider-Man Original</div>
+          <div class="hc-trait">Nueva York, 1962</div>
+          <div class="hc-trait">Científico y fotógrafo</div>
+          <div class="hc-trait">Sentido arácnido clásico</div>
+          <div class="hc-trait">Traje rojo y azul</div>
+        </div>
+        <div class="hero-card miles">
+          <div class="hc-name">Miles Morales</div>
+          <div class="hc-alter">El Nuevo Campeón</div>
+          <div class="hc-trait">Brooklyn, 2011</div>
+          <div class="hc-trait">Artista y músico</div>
+          <div class="hc-trait">Camuflaje y venom blast</div>
+          <div class="hc-trait">Traje negro y rojo</div>
+        </div>
+        <div style="grid-column: span 2; background: var(--panel); padding: 1.5rem; border-top: 0.5px solid var(--border);">
+          <div style="font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.1em;">Lo que los une</div>
+          <div style="font-size:13px; color:var(--white); line-height:1.7;">"Con gran poder viene gran responsabilidad" — y el corazón de un buen vecino.</div>
+        </div>
+      </div>
+      <div class="about-text fade-up">
+        <div class="section-eyebrow">Nosotros</div>
+        <h2 class="section-title">¿Qué es El Buen Vecino?</h2>
+        <p>Somos una <strong>comunidad hispana</strong> dedicada a celebrar todo el universo de Spider-Man. Desde los cómics clásicos de Stan Lee hasta las últimas películas del Spider-Verse animado.</p>
+        <p>Creemos que <strong>cualquiera puede ser Spider-Man</strong> — Peter, Miles, y cada persona que elija hacer el bien en su propio vecindario.</p>
+        <div class="values-list">
+          <div class="value-item">
+            <div class="vi-label">Legado</div>
+            <p>Honramos la historia de +60 años del Hombre Araña.</p>
+          </div>
+          <div class="value-item">
+            <div class="vi-label">Comunidad</div>
+            <p>Fans latinos unidos por el amor al Spider-Verse.</p>
+          </div>
+          <div class="value-item">
+            <div class="vi-label">Debate</div>
+            <p>Todas las opiniones tienen cabida en el multiverso.</p>
+          </div>
+          <div class="value-item">
+            <div class="vi-label">Arte</div>
+            <p>Celebramos el fan art y la creatividad sin límites.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider-line">
+
+<!-- CALENDARIO -->
+<section id="calendario">
+  <div class="section-wrap">
+    <div class="news-header fade-up">
+      <div>
+        <div class="section-eyebrow">Contenido</div>
+        <h2 class="section-title">Semana en el<br>Multiverso</h2>
+      </div>
+    </div>
+    <div class="cal-grid fade-up">
+      <div class="cal-day day-lun">
+        <div class="cd-day">Lunes</div>
+        <div class="cd-title">Legado</div>
+        <div class="cd-desc">Comparativas y análisis entre Peter Parker y Miles Morales. Historia, poderes y legado.</div>
+        <div class="cd-format">Carrusel</div>
+      </div>
+      <div class="cal-day day-mie">
+        <div class="cd-day">Miércoles</div>
+        <div class="cd-title">Cómic</div>
+        <div class="cd-desc">Recomendamos el cómic esencial de la semana. Lecturas obligatorias del Spider-Verse.</div>
+        <div class="cd-format">Post</div>
+      </div>
+      <div class="cal-day day-vie">
+        <div class="cd-day">Viernes</div>
+        <div class="cd-title">Cine</div>
+        <div class="cd-desc">Debates y análisis sobre las películas. ¿Into o Across? ¡Vos decidís!</div>
+        <div class="cd-format">Reel + Encuesta</div>
+      </div>
+      <div class="cal-day day-sab">
+        <div class="cd-day">Sábado</div>
+        <div class="cd-title">Fan Art</div>
+        <div class="cd-desc">La comunidad comparte sus dibujos y edits. Challenge semanal con #MiSpiderVerse.</div>
+        <div class="cd-format">Story + Post</div>
+      </div>
+      <div class="cal-day day-dom">
+        <div class="cd-day">Domingo</div>
+        <div class="cd-title">Trivia</div>
+        <div class="cd-desc">¿Cuánto sabés del Hombre Araña? Preguntas y datos secretos del universo Marvel.</div>
+        <div class="cd-format">Stories</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider-line">
+
+<!-- DEBATES -->
+<section id="debates">
+  <div class="section-wrap">
+    <div class="news-header fade-up">
+      <div>
+        <div class="section-eyebrow">Comunidad</div>
+        <h2 class="section-title">Debates del<br>Multiverso</h2>
+      </div>
+    </div>
+    <div class="debates-grid fade-up">
+      <div class="debate-card">
+        <div class="debate-q">¿Tu Spider-Man favorito?</div>
+        <div class="debate-opts" id="poll1">
+          <div class="debate-opt" onclick="vote('poll1',0,this)">
+            <span>🔴 Peter Parker</span>
+            <span class="opt-pct" id="p1-0">—</span>
+          </div>
+          <div class="debate-bar"><div class="debate-fill" id="b1-0" style="width:0%; background:var(--pink)"></div></div>
+          <div class="debate-opt" onclick="vote('poll1',1,this)">
+            <span>⚫ Miles Morales</span>
+            <span class="opt-pct" id="p1-1">—</span>
+          </div>
+          <div class="debate-bar"><div class="debate-fill" id="b1-1" style="width:0%; background:var(--blue)"></div></div>
+          <div class="debate-opt" onclick="vote('poll1',2,this)">
+            <span>🕸️ ¡Los dos!</span>
+            <span class="opt-pct" id="p1-2">—</span>
+          </div>
+          <div class="debate-bar"><div class="debate-fill" id="b1-2" style="width:0%; background:var(--gold)"></div></div>
+        </div>
+        <div class="debate-total" id="total1">Votá para ver resultados</div>
+      </div>
+      <div class="debate-card">
+        <div class="debate-q">Mejor película del Spider-Verse:</div>
+        <div class="debate-opts" id="poll2">
+          <div class="debate-opt" onclick="vote('poll2',0,this)">
+            <span>✨ Into the Spider-Verse</span>
+            <span class="opt-pct" id="p2-0">—</span>
+          </div>
+          <div class="debate-bar"><div class="debate-fill" id="b2-0" style="width:0%; background:var(--pink)"></div></div>
+          <div class="debate-opt" onclick="vote('poll2',1,this)">
+            <span>🌀 Across the Spider-Verse</span>
+            <span class="opt-pct" id="p2-1">—</span>
+          </div>
+          <div class="debate-bar"><div class="debate-fill" id="b2-1" style="width:0%; background:var(--blue)"></div></div>
+          <div class="debate-opt" onclick="vote('poll2',2,this)">
+            <span>🍿 Trilogía de Tobey</span>
+            <span class="opt-pct" id="p2-2">—</span>
+          </div>
+          <div class="debate-bar"><div class="debate-fill" id="b2-2" style="width:0%; background:var(--gold)"></div></div>
+          <div class="debate-opt" onclick="vote('poll2',3,this)">
+            <span>🤖 No Way Home</span>
+            <span class="opt-pct" id="p2-3">—</span>
+          </div>
+          <div class="debate-bar"><div class="debate-fill" id="b2-3" style="width:0%; background:#a064ff"></div></div>
+        </div>
+        <div class="debate-total" id="total2">Votá para ver resultados</div>
+      </div>
+      <div class="debate-card">
+        <div class="debate-q">Si pudieras tener un poder Spidey:</div>
+        <div class="debate-opts" id="poll3">
+          <div class="debate-opt" onclick="vote('poll3',0,this)">
+            <span>🕸️ Lanzar telarañas</span>
+            <span class="opt-pct" id="p3-0">—</span>
+          </div>
+          <div class="debate-bar"><div class="debate-fill" id="b3-0" style="width:0%; background:var(--pink)"></div></div>
+          <div class="debate-opt" onclick="vote('poll3',1,this)">
+            <span>⚡ Sentido arácnido</span>
+            <span class="opt-pct" id="p3-1">—</span>
+          </div>
+          <div class="debate-bar"><div class="debate-fill" id="b3-1" style="width:0%; background:var(--blue)"></div></div>
+          <div class="debate-opt" onclick="vote('poll3',2,this)">
+            <span>🧲 Trepar paredes</span>
+            <span class="opt-pct" id="p3-2">—</span>
+          </div>
+          <div class="debate-bar"><div class="debate-fill" id="b3-2" style="width:0%; background:var(--gold)"></div></div>
+          <div class="debate-opt" onclick="vote('poll3',3,this)">
+            <span>🌀 Saltar al multiverso</span>
+            <span class="opt-pct" id="p3-3">—</span>
+          </div>
+          <div class="debate-bar"><div class="debate-fill" id="b3-3" style="width:0%; background:#a064ff"></div></div>
+        </div>
+        <div class="debate-total" id="total3">Votá para ver resultados</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider-line">
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-wrap">
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="section-eyebrow">Contacto</div>
+        <h2 class="section-title">Únete a la<br>comunidad</h2>
+        <p style="font-size:15px; color:var(--muted); line-height:1.8; margin-bottom:2rem;">Seguinos en redes para no perderte ninguna noticia del multiverso. ¡La comunidad te espera!</p>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" class="social-link">
+            <div class="social-icon social-ig">📸</div>
+            <div>
+              <div class="social-name">Instagram</div>
+              <div class="social-handle">@elbuenvecino.sp</div>
+            </div>
+            <div class="social-arrow">→</div>
+          </a>
+          <a href="https://tiktok.com" target="_blank" class="social-link">
+            <div class="social-icon social-tt">🎵</div>
+            <div>
+              <div class="social-name">TikTok</div>
+              <div class="social-handle">@elbuenvecino.sp</div>
+            </div>
+            <div class="social-arrow">→</div>
+          </a>
+        </div>
+      </div>
+      <div class="fade-up">
+        <div style="font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1.5rem;">Envíanos un mensaje</div>
+        <div class="contact-form">
+          <div class="form-group">
+            <label>Tu nombre</label>
+            <input type="text" placeholder="Peter Parker...">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="spidey@marvel.com">
+          </div>
+          <div class="form-group">
+            <label>Mensaje</label>
+            <textarea placeholder="Tu comentario, fan art, teoría loca del multiverso..."></textarea>
+          </div>
+          <button class="form-submit">Lanzar mensaje 🕷️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">El Buen Vecino</div>
+  <div class="footer-note">Fan page no oficial · Solo amor por Spider-Man</div>
+  <div class="footer-copy">© 2026 · #SpiderVerse #BeGreater</div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const dot = document.getElementById('cursorDot');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  dot.style.left = e.clientX + 'px';
+  dot.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a,button,.debate-opt,.nav-cta').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.style.transform = 'translate(-50%,-50%) scale(1.8)');
+  el.addEventListener('mouseleave', () => cursor.style.transform = 'translate(-50%,-50%) scale(1)');
+});
+
+// SCROLL ANIMATIONS
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// POLLS
+const pollData = { poll1: [0,0,0], poll2: [0,0,0,0], poll3: [0,0,0,0] };
+const pollVoted = { poll1: false, poll2: false, poll3: false };
+
+function vote(poll, idx, el) {
+  if (pollVoted[poll]) return;
+  pollVoted[poll] = true;
+  pollData[poll][idx]++;
+  const total = pollData[poll].reduce((a,b)=>a+b,0);
+  const pollEl = document.getElementById(poll);
+  const opts = pollEl.querySelectorAll('.debate-opt');
+  opts.forEach(o => o.style.pointerEvents = 'none');
+  pollData[poll].forEach((votes, i) => {
+    const pct = Math.round((votes/total)*100);
+    const pctEl = document.getElementById(poll.replace('poll','p')+'-'+i) ||
+                  document.getElementById(`p${poll.slice(-1)}-${i}`);
+    const barEl = document.getElementById(`b${poll.slice(-1)}-${i}`);
+    if(pctEl) pctEl.textContent = pct + '%';
+    if(barEl) barEl.style.width = pct + '%';
+  });
+  el.classList.add('voted');
+  document.getElementById('total'+poll.slice(-1)).textContent = total + ' votos en total';
+}
+
+// NOTICIAS via Claude API
+async function fetchSpiderNews() {
+  const container = document.getElementById('news-container');
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+        system: 'Eres el editor de una fan page de Spider-Man llamada "El Buen Vecino". Busca en la web las últimas noticias sobre Spider-Man (películas, cómics, series, videojuegos) de los últimos meses de 2025 y 2026. Responde SOLO con un JSON válido sin markdown, con esta estructura exacta: {"featured":{"tag":"CATEGORÍA","title":"Título llamativo","summary":"Resumen de 2 oraciones","date":"Fecha aprox"},"items":[{"tag":"CAT","title":"Título","summary":"1 oración","date":"Fecha"},{"tag":"CAT","title":"Título","summary":"1 oración","date":"Fecha"},{"tag":"CAT","title":"Título","summary":"1 oración","date":"Fecha"}]}. Las categorías deben ser: PELÍCULA, CÓMIC, SERIE, VIDEOJUEGO o MULTIVERSO.',
+        messages: [{ role: 'user', content: 'Dame las últimas noticias de Spider-Man en 2025 y 2026.' }]
+      })
+    });
+    const data = await resp.json();
+    const text = data.content.map(b => b.type==='text' ? b.text : '').join('');
+    const clean = text.replace(/```json|```/g,'').trim();
+    const news = JSON.parse(clean);
+    renderNews(news);
+  } catch(e) {
+    renderFallback();
+  }
+}
+
+function tagColor(tag) {
+  const map = { 'PELÍCULA':'tag-gold', 'CÓMIC':'tag-pink', 'SERIE':'tag-blue', 'VIDEOJUEGO':'tag-purple', 'MULTIVERSO':'tag-purple' };
+  return map[tag] || 'tag-pink';
+}
+
+function renderNews(news) {
+  const container = document.getElementById('news-container');
+  container.innerHTML = `
+    <div class="news-grid">
+      <div class="news-featured">
+        <span class="news-tag ${tagColor(news.featured.tag)}">${news.featured.tag}</span>
+        <h3>${news.featured.title}</h3>
+        <p>${news.featured.summary}</p>
+        <div class="news-meta">${news.featured.date}</div>
+      </div>
+      <div class="news-side">
+        ${news.items.map(item=>`
+          <div class="news-item">
+            <span class="news-tag ${tagColor(item.tag)}">${item.tag}</span>
+            <h4>${item.title}</h4>
+            <p>${item.summary}</p>
+            <div class="news-meta">${item.date}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+}
+
+function renderFallback() {
+  const container = document.getElementById('news-container');
+  container.innerHTML = `
+    <div class="news-grid">
+      <div class="news-featured">
+        <span class="news-tag tag-gold">PELÍCULA</span>
+        <h3>Beyond the Spider-Verse: La espera termina</h3>
+        <p>La tercera entrega de la saga animada sigue siendo el proyecto más esperado por los fans de todo el mundo. Miles Morales regresará para completar la trilogía más ambiciosa del Hombre Araña.</p>
+        <div class="news-meta">2026 · Marvel Animation</div>
+      </div>
+      <div class="news-side">
+        <div class="news-item">
+          <span class="news-tag tag-pink">CÓMIC</span>
+          <h4>Miles Morales: Spider-Man #30</h4>
+          <p>El arco más personal de Miles continúa explorando sus raíces y su identidad como el Spidey de Brooklyn.</p>
+          <div class="news-meta">Marvel Comics · 2026</div>
+        </div>
+        <div class="news-item">
+          <span class="news-tag tag-blue">SERIE</span>
+          <h4>Your Friendly Neighborhood Spider-Man</h4>
+          <p>La serie animada de Disney+ estrena nuevos episodios que expanden el universo del joven Peter Parker.</p>
+          <div class="news-meta">Disney+ · 2026</div>
+        </div>
+        <div class="news-item">
+          <span class="news-tag tag-purple">VIDEOJUEGO</span>
+          <h4>Spider-Man 3 de Insomniac: rumores</h4>
+          <p>La comunidad especula sobre el próximo título de Insomniac Games tras los eventos de Spider-Man 2.</p>
+          <div class="news-meta">PlayStation · 2026</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+fetchSpiderNews();
+</script>
+</body>
+</html>
